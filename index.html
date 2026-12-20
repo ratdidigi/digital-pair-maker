@@ -17,8 +17,8 @@
 @media(max-width:800px){header{padding:0 13px;height:58px}.brand b{font-size:18px}.brand small{display:none}.mark{width:29px;height:29px}.top-actions .status{display:none}.top-actions button{font-size:11px;padding:8px}.app{height:auto;min-height:0;display:flex;flex-direction:column}.stage{height:62vh;min-height:380px;padding:13px 10px 8px}.editor{border-left:0;border-top:1px solid var(--line);min-height:520px}.panel{max-height:none;overflow:visible;min-height:405px}.panel-foot{padding:10px 17px}.tabs{position:sticky;top:0;background:var(--panel);z-index:3}.tip{font-size:10px}.stage-head{margin-bottom:10px}}
 </style>
 </head><body>
-<header><div class="brand"><div class="mark">↗</div><div><b>PAIR SIGNAL</b><small>VISUAL POSTER STUDIO / VER 1.2.1</small></div></div><div class="top-actions"><span class="status" id="saveStatus">LOCAL STORAGE</span><button id="resetBtn" class="danger">초기화</button><button id="saveBtn" class="primary">PNG 저장 ↓</button></div></header>
-<main class="app"><section class="stage" id="stage"><div class="stage-head"><span id="dims">1080 × 1440 PX</span><div class="zoom"><button id="zoomOut">−</button><button id="zoomFit">FIT</button><button id="zoomIn">+</button><span id="zoomText">100%</span></div></div><div class="canvas-wrap" id="canvasWrap"><canvas id="poster" width="1080" height="1440" aria-label="페어 포스터 미리보기"></canvas></div><div class="tip">이미지 또는 스티커를 드래그해 위치 이동 · 스티커를 선택해 크기와 회전 조절</div></section>
+<header><div class="brand"><div class="mark">↗</div><div><b>PAIR SIGNAL</b><small>VISUAL POSTER STUDIO / VER 1.3</small></div></div><div class="top-actions"><span class="status" id="saveStatus">LOCAL STORAGE</span><button id="resetBtn" class="danger">초기화</button><button id="saveBtn" class="primary">PNG 저장 ↓</button></div></header>
+<main class="app"><section class="stage" id="stage"><div class="stage-head"><span id="dims">1080 × 1440 PX</span><div class="zoom"><button id="zoomOut">−</button><button id="zoomFit">FIT</button><button id="zoomIn">+</button><span id="zoomText">100%</span></div></div><div class="canvas-wrap" id="canvasWrap"><canvas id="poster" width="1080" height="1440" aria-label="페어 포스터 미리보기"></canvas></div><div class="tip">사진 클릭 후 드래그로 이동 · 모서리 핸들 / 휠 / 두 손가락으로 크기 조절 · 스티커도 드래그 가능</div></section>
 <aside class="editor"><nav class="tabs"><button data-tab="data" class="active">정보</button><button data-tab="photos">이미지</button><button data-tab="time">연표</button><button data-tab="stickers">스티커</button><button data-tab="style">디자인</button></nav><div class="panel">
 <section class="pane active" id="pane-data"><div class="section"><h3 class="section-title">PAIR INFORMATION</h3><label class="field"><span>페어명</span><input data-bind="title" placeholder="PAIR NAME"></label><div class="cols"><label class="field"><span>캐릭터 A</span><input data-bind="nameA" placeholder="CHARACTER A"></label><label class="field"><span>캐릭터 B</span><input data-bind="nameB" placeholder="CHARACTER B"></label></div><label class="field"><span>페어 요약</span><textarea data-bind="summary" rows="4" placeholder="두 사람의 관계를 짧게 소개해 주세요."></textarea></label></div><div class="section"><h3 class="section-title">RECORD LABEL</h3><div class="cols"><label class="field"><span>카탈로그 번호</span><input data-bind="catalog" placeholder="PS–0025"></label><label class="field"><span>발행일 / 연도</span><input data-bind="release" placeholder="DEC 25 / 2036"></label></div><label class="field"><span>레이블 / 서브타이틀</span><input data-bind="label" placeholder="PRIVATE PAIR ARCHIVE"></label><label class="field"><span>저작권 표기</span><input data-bind="copyright" placeholder="© 2026 / PERSONAL ARCHIVE"></label><label class="field"><span>바코드 하단 문구</span><input data-bind="barcode" placeholder="0 0025 0002 5"></label><div class="subtle">바코드는 포스터 장식용 그래픽이에요. 실제 상품 코드가 아닙니다.</div></div></section>
 <section class="pane" id="pane-photos"><div class="section"><h3 class="section-title">CHARACTER IMAGE</h3><div class="image-switch"><button class="active" data-photo="0">CHARACTER A</button><button data-photo="1">CHARACTER B</button></div><label class="file-box" id="photoDrop">이미지 불러오기<small>PNG · JPEG · WEBP / 드롭 가능</small><input id="photoInput" type="file" accept="image/*"></label><div class="row" style="margin-top:8px"><button id="photoReset">보정 초기화</button><button id="photoRemove" class="danger">사진 삭제</button></div></div><div class="section"><h3 class="section-title">POSITION / COLOR</h3><div id="photoControls"></div><label class="check"><input id="photoFlip" type="checkbox"> 좌우 반전</label><label class="check"><input id="photoMono" type="checkbox"> 흑백</label><label class="check"><input id="photoHalf" type="checkbox"> 하프톤 망점</label><label class="check"><input id="photoScan" type="checkbox"> 스캔라인</label><label class="check"><input id="photoRGB" type="checkbox"> RGB 색수차</label></div></section>
@@ -31,9 +31,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const newPhoto=()=>({src:'',x:0,y:0,scale:100,brightness:100,contrast:100,saturation:100,hue:0,blur:0,flip:false,mono:false,half:false,scan:false,rgb:false});
 const fresh=()=>({title:'',nameA:'',nameB:'',summary:'',catalog:'PS–0025',release:'',label:'PRIVATE PAIR ARCHIVE',copyright:'',barcode:'0 0025 0002 5',photos:[newPhoto(),newPhoto()],events:[{year:'',title:'',detail:''},{year:'',title:'',detail:''}],stickers:[],style:{bg:'#e4e5df',ink:'#171a1c',accent:'#b9ed34',orientation:'portrait',ratio:'3:4',font:'Space Grotesk',bodyFont:'Space Grotesk',titleSize:104,textSize:24,photoHeight:410,texture:'grid',showBarcode:true,showDisc:true,showMeta:true,showChronicle:true}});
-let S=fresh(), activePhoto=0, selected=null, manualZoom=null, drag=null, saveTimer, toastTimer, db, width=1080, height=1440;
+let S=fresh(), activePhoto=0, selectedPhoto=null, selected=null, manualZoom=null, drag=null, saveTimer, toastTimer, db, width=1080, height=1440;
 const canvas=$('#poster'), ctx=canvas.getContext('2d'), stage=$('#stage'), imageCache=new Map();
-const photoRects=[]; const stickerBounds=new Map();
+const photoRects=[]; const stickerBounds=new Map(), touchPoints=new Map(), photoSliders={};
 function toast(s){let e=$('#toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2400)}
 function imageFor(src){if(!src)return null;let im=imageCache.get(src);if(im)return im.complete&&im.naturalWidth?im:null;im=new Image();im.onload=()=>render();im.src=src;imageCache.set(src,im);return null}
 function stickerSrc(st){return st.src||''}
@@ -67,25 +67,25 @@ async function loadPosterFonts(){
 $$('[data-style]').forEach(e=>e.oninput=()=>{let k=e.dataset.style;if(k==='orientation'){let old=getLayout(ctx,true);S.style[k]=e.value;let next=getLayout(ctx,true);for(let st of S.stickers){st.x=clamp(Math.round(st.x*next.W/old.W),0,next.W);st.y=clamp(Math.round(st.y*next.H/old.H),0,next.H)}width=next.W;height=next.H;manualZoom=null;updateOrientationUI();layersUI();}else{S.style[k]=e.type==='checkbox'?e.checked:e.value;if(k==='font'||k==='bodyFont')loadPosterFonts().then(render);if(['bg','ink','accent'].includes(k))syncPresetSelection()}changed()});
 function slider(parent,label,value,min,max,step,onChange,unit=''){let row=document.createElement('label');row.className='slider';let s=document.createElement('span');s.textContent=label;let inp=document.createElement('input');inp.type='range';inp.min=min;inp.max=max;inp.step=step;inp.value=value;let out=document.createElement('output');out.textContent=value+unit;inp.oninput=()=>{out.textContent=inp.value+unit;onChange(+inp.value)};row.append(s,inp,out);parent.append(row);return inp}
 const controls=[['x','가로 이동',-500,500,1,''],['y','세로 이동',-500,500,1,''],['scale','확대',50,250,1,'%'],['brightness','밝기',0,200,1,'%'],['contrast','대비',0,200,1,'%'],['saturation','채도',0,230,1,'%'],['hue','색조',-180,180,1,'°'],['blur','흐림',0,12,.5,'']];
-function photoUI(){let p=S.photos[activePhoto];$$('[data-photo]').forEach(b=>b.classList.toggle('active',+b.dataset.photo===activePhoto));let box=$('#photoControls');box.replaceChildren();for(let [k,n,min,max,step,u] of controls)slider(box,n,p[k],min,max,step,v=>{p[k]=v;changed()},u);
+function photoUI(){let p=S.photos[activePhoto];$$('[data-photo]').forEach(b=>b.classList.toggle('active',+b.dataset.photo===activePhoto));let box=$('#photoControls');box.replaceChildren();for(let [k,n,min,max,step,u] of controls){photoSliders[k]={input:slider(box,n,p[k],min,max,step,v=>{p[k]=v;changed()},u),unit:u}};
 for(let k of ['flip','mono','half','scan','rgb']){let id=k==='rgb'?'photoRGB':'photo'+k[0].toUpperCase()+k.slice(1);let e=document.getElementById(id);if(!e)continue;e.checked=!!p[k];e.oninput=()=>{p[k]=e.checked;changed()}}}
-$$('[data-photo]').forEach(b=>b.onclick=()=>{activePhoto=+b.dataset.photo;photoUI()});
+$$('[data-photo]').forEach(b=>b.onclick=()=>{activePhoto=+b.dataset.photo;selectedPhoto=S.photos[activePhoto].src?activePhoto:null;selected=null;photoUI();layersUI();render()});
 function readImage(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(Error('이미지 파일을 선택해 주세요.'));let r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>resolve(r.result);img.onerror=()=>reject(Error('지원되지 않는 이미지입니다.'));img.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
-async function attachPhoto(file){try{let src=await readImage(file);S.photos[activePhoto]={...newPhoto(),src};photoRenderCache[activePhoto]=null;photoUI();changed();toast('이미지 적용 완료')}catch(e){toast(e.message||'이미지를 열 수 없어요')}}
+async function attachPhoto(file){try{let src=await readImage(file);S.photos[activePhoto]={...newPhoto(),src};photoRenderCache[activePhoto]=null;selectedPhoto=activePhoto;selected=null;photoUI();layersUI();changed();toast('이미지 적용 완료')}catch(e){toast(e.message||'이미지를 열 수 없어요')}}
 $('#photoInput').onchange=e=>{attachPhoto(e.target.files[0]);e.target.value=''};
 $('#photoDrop').ondragover=e=>{e.preventDefault();e.currentTarget.style.borderColor='var(--accent)'};$('#photoDrop').ondragleave=e=>e.currentTarget.style.borderColor='';$('#photoDrop').ondrop=e=>{e.preventDefault();e.currentTarget.style.borderColor='';attachPhoto(e.dataTransfer.files[0])};
-$('#photoReset').onclick=()=>{S.photos[activePhoto]={...newPhoto(),src:S.photos[activePhoto].src};photoUI();changed()};$('#photoRemove').onclick=()=>{S.photos[activePhoto]=newPhoto();photoRenderCache[activePhoto]=null;photoUI();changed()};
+$('#photoReset').onclick=()=>{S.photos[activePhoto]={...newPhoto(),src:S.photos[activePhoto].src};photoUI();changed()};$('#photoRemove').onclick=()=>{S.photos[activePhoto]=newPhoto();photoRenderCache[activePhoto]=null;if(selectedPhoto===activePhoto)selectedPhoto=null;photoUI();changed()};
 function timelineUI(){let box=$('#timelineEditor');box.replaceChildren();S.events.forEach((ev,i)=>{let c=document.createElement('div');c.className='timeline-card';let h=document.createElement('div');h.className='event-head';let num=document.createElement('span');num.textContent='EVENT '+String(i+1).padStart(2,'0');let tools=document.createElement('div');tools.className='tools';for(let [t,fn] of [['↑',()=>moveEvent(i,-1)],['↓',()=>moveEvent(i,1)],['×',()=>{S.events.splice(i,1);timelineUI();changed()}]]){let b=document.createElement('button');b.textContent=t;b.onclick=fn;tools.append(b)}h.append(num,tools);c.append(h);for(let [k,l,ph,tag] of [['year','연도 / 날짜','2036.12.25','input'],['title','요약','첫 만남','input'],['detail','상세 설명','사건과 관계의 변화','textarea']]){let f=document.createElement('label');f.className='field';let span=document.createElement('span');span.textContent=l;let el=document.createElement(tag);el.value=ev[k]||'';el.placeholder=ph;if(tag==='textarea')el.rows=2;el.oninput=()=>{ev[k]=el.value;changed()};f.append(span,el);c.append(f)}box.append(c)});if(!S.events.length){let e=document.createElement('div');e.className='empty';e.textContent='연표 항목이 없습니다.';box.append(e)}}
 function moveEvent(i,dir){let j=i+dir;if(j<0||j>=S.events.length)return;[S.events[i],S.events[j]]=[S.events[j],S.events[i]];timelineUI();changed()}
 $('#addEvent').onclick=()=>{if(S.events.length>=25)return toast('연표는 최대 25개까지 추가할 수 있어요.');S.events.push({year:'',title:'',detail:''});timelineUI();changed()};
-function addSticker(file,src='',title=''){let st={id:Date.now().toString(36)+Math.random().toString(36).slice(2),file,src,title:title||file,x:Math.round(width*.5),y:Math.min(height*.43,650),size:260,rotation:-8,opacity:100};S.stickers.push(st);selected=st.id;layersUI();changed()}
+function addSticker(file,src='',title=''){let st={id:Date.now().toString(36)+Math.random().toString(36).slice(2),file,src,title:title||file,x:Math.round(width*.5),y:Math.min(height*.43,650),size:260,rotation:-8,opacity:100};S.stickers.push(st);selected=st.id;selectedPhoto=null;layersUI();changed()}
 async function attachStickers(files){for(const f of files){try{let src=await readImage(f);addSticker(f.name,src,f.name)}catch(err){toast(err.message||'이미지를 열 수 없어요')}}}
 $('#customSticker').onchange=e=>{let files=[...e.target.files];e.target.value='';attachStickers(files)};
 $('#stickerDrop').ondragover=e=>{e.preventDefault();e.currentTarget.style.borderColor='var(--accent)'};
 $('#stickerDrop').ondragleave=e=>e.currentTarget.style.borderColor='';
 $('#stickerDrop').ondrop=e=>{e.preventDefault();e.currentTarget.style.borderColor='';attachStickers([...e.dataTransfer.files])};
 function selectedSticker(){return S.stickers.find(s=>s.id===selected)}
-function layersUI(){let box=$('#layers');box.replaceChildren();for(let st of [...S.stickers].reverse()){let b=document.createElement('button');b.className='layer'+(st.id===selected?' active':'');let im=document.createElement('img');im.src=stickerSrc(st);let n=document.createElement('span');n.textContent=st.title;b.append(im,n);b.onclick=()=>{selected=st.id;layersUI();render()};box.append(b)}if(!S.stickers.length){let e=document.createElement('div');e.className='empty';e.textContent='스티커 이미지를 불러와 추가하세요.';box.append(e)}let t=$('#transform');t.replaceChildren();let st=selectedSticker();for(let id of ['raiseSticker','lowerSticker','copySticker','deleteSticker'])$('#'+id).disabled=!st;if(!st)return;let rows=[['x','X 위치',0,width,1,''],['y','Y 위치',0,height,1,''],['size','크기',40,width-30,1,'px'],['rotation','회전',-180,180,1,'°'],['opacity','불투명도',10,100,1,'%']];for(let [k,n,min,max,step,u]of rows)slider(t,n,Math.round(st[k]),min,max,step,v=>{st[k]=v;changed()},u)}
+function layersUI(){let box=$('#layers');box.replaceChildren();for(let st of [...S.stickers].reverse()){let b=document.createElement('button');b.className='layer'+(st.id===selected?' active':'');let im=document.createElement('img');im.src=stickerSrc(st);let n=document.createElement('span');n.textContent=st.title;b.append(im,n);b.onclick=()=>{selected=st.id;selectedPhoto=null;layersUI();render()};box.append(b)}if(!S.stickers.length){let e=document.createElement('div');e.className='empty';e.textContent='스티커 이미지를 불러와 추가하세요.';box.append(e)}let t=$('#transform');t.replaceChildren();let st=selectedSticker();for(let id of ['raiseSticker','lowerSticker','copySticker','deleteSticker'])$('#'+id).disabled=!st;if(!st)return;let rows=[['x','X 위치',0,width,1,''],['y','Y 위치',0,height,1,''],['size','크기',40,width-30,1,'px'],['rotation','회전',-180,180,1,'°'],['opacity','불투명도',10,100,1,'%']];for(let [k,n,min,max,step,u]of rows)slider(t,n,Math.round(st[k]),min,max,step,v=>{st[k]=v;changed()},u)}
 function layerStep(d){let i=S.stickers.findIndex(s=>s.id===selected),j=i+d;if(i<0||j<0||j>=S.stickers.length)return;[S.stickers[i],S.stickers[j]]=[S.stickers[j],S.stickers[i]];layersUI();changed()}
 $('#raiseSticker').onclick=()=>layerStep(1);$('#lowerSticker').onclick=()=>layerStep(-1);$('#deleteSticker').onclick=()=>{S.stickers=S.stickers.filter(s=>s.id!==selected);selected=null;layersUI();changed()};$('#copySticker').onclick=()=>{let a=selectedSticker();if(!a)return;let b={...a,id:Date.now().toString(36)+Math.random().toString(36).slice(2),x:clamp(a.x+30,0,width),y:clamp(a.y+30,0,height)};S.stickers.push(b);selected=b.id;layersUI();changed()};
 const presets=[['ACID ARCHIVE','#e4e5df','#171a1c','#b9ed34'],['DIGITAL BLACK','#15181d','#eeeeeb','#54e6fa'],['CHROME / RED','#d3d5db','#151820','#ff4a43'],['VIOLET DISC','#251b39','#f0ebff','#ad97ff'],['BLUE SCREEN','#dce8ff','#112f7c','#fff63e'],['MONOCHROME','#efefec','#181818','#b6b7b6']];
@@ -132,7 +132,7 @@ function rgbPhoto(c,w,h,scale){try{let delta=Math.max(1,Math.round(6*scale)),pix
  c.putImageData(pixels,0,0)
  }catch(e){console.warn('RGB effect unavailable',e)}}
 function photoRaster(im,r,p,i,scale,preview){
- let w=r.w,h=r.h,signature=[w,h,p.x,p.y,p.scale,p.brightness,p.contrast,p.saturation,p.hue,p.blur,p.flip,p.mono,p.rgb,p.half,p.scan].join('|');
+ let w=r.w,h=r.h,signature=[w,h,scale,p.x,p.y,p.scale,p.brightness,p.contrast,p.saturation,p.hue,p.blur,p.flip,p.mono,p.rgb,p.half,p.scan].join('|');
  let cached=photoRenderCache[i];
  if(preview&&cached&&cached.src===p.src&&cached.signature===signature)return cached.raster;
  let out=raster(w*scale,h*scale),q=out.getContext('2d',{willReadFrequently:!!p.rgb});
@@ -151,7 +151,7 @@ function photoRaster(im,r,p,i,scale,preview){
 function drawPhoto(c,r,p,i,preview){const {x,y,w,h}=r;let st=S.style;
  rect(c,x,y,w,h,st.ink);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  let im=imageFor(p.src);
- if(im){let scale=Math.abs(c.getTransform().a)||1;let photo=photoRaster(im,r,p,i,scale,preview);c.drawImage(photo,x,y,w,h)}
+ if(im){let scale=Math.abs(c.getTransform().a)||1;if(preview&&drag&&drag.i===i&&["photo","photoScale","photoPinch"].includes(drag.type))scale*=.6;let photo=photoRaster(im,r,p,i,scale,preview);c.drawImage(photo,x,y,w,h)}
  else{rect(c,x,y,w,h,st.bg);c.globalAlpha=.18;c.beginPath();for(let yy=y;yy<y+h;yy+=20){c.moveTo(x,yy);c.lineTo(x+w,yy)}for(let xx=x;xx<x+w;xx+=20){c.moveTo(xx,y);c.lineTo(xx,y+h)}c.strokeStyle=st.ink;c.lineWidth=1;c.stroke();c.globalAlpha=1;
  if(preview){circle(c,x+w/2,y+h/2,65,st.ink,2);cross(c,x+w/2,y+h/2,25,st.ink);txt(c,'IMAGE '+(i?'B':'A'),x+w/2,y+h/2+86,20,st.ink,'DM Mono',400,'center')}}
  c.restore();c.strokeStyle=st.ink;c.lineWidth=2;c.strokeRect(x,y,w,h);rect(c,x,y,58,31,st.accent);txt(c,i?'B / 02':'A / 01',x+5,y+7,15,st.ink,'DM Mono',400);line(c,x+w-22,y+12,x+w-10,y+12,st.ink,2);line(c,x+w-10,y+12,x+w-10,y+24,st.ink,2)
@@ -178,21 +178,113 @@ line(c,m,namesY+44,leftEnd,namesY+44,st.ink,2);
 if(st.showChronicle){rect(c,chronX,chronY,34,27,st.accent);txt(c,'↘',chronX+6,chronY+1,22,st.ink,'Space Grotesk',700);txt(c,'RELATIONSHIP CHRONICLE',chronX+46,chronY+2,22,st.ink,'DM Mono',400);txt(c,String(rows.length).padStart(2,'0')+' / EVENTS',chronEnd,chronY+4,17,st.ink,'DM Mono',400,'right');let y=chronY+49;if(rows.length)line(c,sx,y+4,sx,y+rows.reduce((a,b)=>a+b.rh,0)-8,st.ink,2);for(let r of rows){circle(c,sx,y+14,8,st.ink,2,true);circle(c,sx,y+14,4,st.accent,1,true);if(preview||r.actualYear)r.yl.forEach((z,i)=>txt(c,z,sx-22,y+i*27,22,st.ink,'DM Mono',400,'right'));let yy=y;for(let t of r.tl){if(preview||r.actualTitle)txt(c,t,sx+28,yy,ss+3,st.ink,st.bodyFont,700);yy+=(ss+3)*1.2}for(let d of r.dl){if(preview||r.actualDetail)txt(c,d,sx+28,yy+5,ss,st.ink,st.bodyFont,400);yy+=ss*1.3}line(c,sx+28,y+r.rh-8,chronEnd,y+r.rh-8,st.ink,0.65);y+=r.rh}}
 let fy=H-116;line(c,m,fy-17,W-m,fy-17,st.ink,2);if(st.showDisc){let x=m+37,y=fy+40;circle(c,x,y,36,st.ink,3);circle(c,x,y,28,st.ink,1);circle(c,x,y,13,st.ink,2);circle(c,x,y,4,st.ink,1,true);c.beginPath();c.arc(x,y,32,Math.PI*.9,Math.PI*1.65);c.strokeStyle=st.accent;c.lineWidth=8;c.stroke()}if(st.showMeta){let x=m+(st.showDisc?95:0);txt(c,S.label||'PRIVATE PAIR ARCHIVE',x,fy,20,st.ink,'Space Grotesk',700);txt(c,(S.release?S.release+' / ':'')+(S.catalog||'PS–0025'),x,fy+29,16,st.ink,'DM Mono');fitText(c,S.copyright||'© PERSONAL ARCHIVE',x,fy+53,st.showBarcode?480:780,16,st.ink,'DM Mono',400)}if(st.showBarcode){barcode(c,W-m-292,fy+1,292,47,S.barcode||'0 0025 0002 5');txt(c,S.barcode||'0 0025 0002 5',W-m-146,fy+53,16,st.ink,'DM Mono',400,'center')};rect(c,m,H-24,W-2*m,6,st.ink);rect(c,W-m-132,H-24,132,6,st.accent);
 for(let stic of S.stickers){let im=imageFor(stickerSrc(stic));if(!im)continue;let wi=stic.size,he=wi*im.naturalHeight/im.naturalWidth;let angle=stic.rotation*Math.PI/180;c.save();c.translate(stic.x,stic.y);c.rotate(angle);c.globalAlpha=stic.opacity/100;c.drawImage(im,-wi/2,-he/2,wi,he);c.globalAlpha=1;if(preview){stickerBounds.set(stic.id,{w:wi,h:he});if(stic.id===selected){c.strokeStyle='#00eaff';c.lineWidth=2;c.setLineDash([7,5]);c.strokeRect(-wi/2-5,-he/2-5,wi+10,he+10);c.setLineDash([]);for(let [xx,yy]of [[-wi/2,-he/2],[wi/2,-he/2],[-wi/2,he/2],[wi/2,he/2]]){rect(c,xx-5,yy-5,10,10,'#00eaff')}}}c.restore()}
+if(preview&&selectedPhoto!==null&&S.photos[selectedPhoto]?.src&&photoRects[selectedPhoto]){
+  drawPhotoSelection(c,photoRects[selectedPhoto]);
+}
 return H}
 let renderScheduled=false;
 function render(){if(renderScheduled)return;renderScheduled=true;requestAnimationFrame(()=>{renderScheduled=false;let L=getLayout(ctx,true);let resized=width!==L.W||height!==L.H;if(canvas.width!==L.W)canvas.width=L.W;if(canvas.height!==L.H)canvas.height=L.H;draw(ctx,1,true);resizePreview();if(resized&&selected)layersUI();$('#dims').textContent=width+' × '+height+' PX'})}
 function fitScale(){let availableW=stage.clientWidth-48, availableH=stage.clientHeight-105;return Math.max(.1,Math.min(availableW/width,availableH/height,1))}
 function resizePreview(){let z=manualZoom??fitScale();canvas.style.width=(width*z)+'px';canvas.style.height=(height*z)+'px';$('#zoomText').textContent=Math.round(z*100)+'%';$('#canvasWrap').style.width=(width*z)+'px';$('#canvasWrap').style.height=(height*z)+'px'}
-new ResizeObserver(resizePreview).observe(stage);$('#zoomOut').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())-.1,.1,2);resizePreview()};$('#zoomIn').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())+.1,.1,2);resizePreview()};$('#zoomFit').onclick=()=>{manualZoom=null;resizePreview()};
+new ResizeObserver(resizePreview).observe(stage);$('#zoomOut').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())-.1,.1,2);resizePreview();if(selectedPhoto!==null)render()};$('#zoomIn').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())+.1,.1,2);resizePreview();if(selectedPhoto!==null)render()};$('#zoomFit').onclick=()=>{manualZoom=null;resizePreview();if(selectedPhoto!==null)render()};
+function previewVisualScale(){return Math.max(.08,manualZoom??fitScale())}
+function photoCorners(r){return [{x:r.x,y:r.y,cursor:'nwse-resize'},{x:r.x+r.w,y:r.y,cursor:'nesw-resize'},{x:r.x,y:r.y+r.h,cursor:'nesw-resize'},{x:r.x+r.w,y:r.y+r.h,cursor:'nwse-resize'}]}
+function drawPhotoSelection(c,r){
+ const zoom=previewVisualScale(),sz=clamp(11/zoom,18,82),edge=clamp(2/zoom,2,15);
+ c.save();c.strokeStyle='#00eaff';c.lineWidth=edge;c.strokeRect(r.x+edge/2,r.y+edge/2,r.w-edge,r.h-edge);
+ for(const p of photoCorners(r)){c.fillStyle='#0b2631';c.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);c.strokeStyle='#00eaff';c.lineWidth=edge;c.strokeRect(p.x-sz/2,p.y-sz/2,sz,sz)}
+ c.restore()
+}
 function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*width/r.width,y:(e.clientY-r.top)*height/r.height}}
 function hitSticker(p){for(let st of [...S.stickers].reverse()){let b=stickerBounds.get(st.id);if(!b)continue;let a=-st.rotation*Math.PI/180,dx=p.x-st.x,dy=p.y-st.y,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(x)<=b.w/2+8&&Math.abs(y)<=b.h/2+8){let corner=Math.abs(Math.abs(x)-b.w/2)<18&&Math.abs(Math.abs(y)-b.h/2)<18&&st.id===selected;return {st,corner}}}return null}
-canvas.onpointerdown=e=>{if(e.button!==0)return;let p=point(e),hit=hitSticker(p);if(hit){let st=hit.st;selected=st.id;setTab('stickers');layersUI();drag={type:hit.corner?'scale':'sticker',id:st.id,start:p,x:st.x,y:st.y,size:st.size,d:Math.hypot(p.x-st.x,p.y-st.y)};canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag');render();return}selected=null;layersUI();let i=photoRects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&S.photos[i].src){activePhoto=i;setTab('photos');photoUI();drag={type:'photo',i,start:p,x:S.photos[i].x,y:S.photos[i].y};canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')}render()};
-canvas.onpointermove=e=>{if(!drag){let p=point(e);canvas.style.cursor=hitSticker(p)?'grab':photoRects.some((r,i)=>S.photos[i].src&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)?'grab':'default';return}let p=point(e);if(drag.type==='photo'){let ph=S.photos[drag.i];ph.x=clamp(Math.round(drag.x+p.x-drag.start.x),-500,500);ph.y=clamp(Math.round(drag.y+p.y-drag.start.y),-500,500)}else{let st=S.stickers.find(s=>s.id===drag.id);if(!st)return;if(drag.type==='scale')st.size=clamp(Math.round(drag.size*Math.hypot(p.x-st.x,p.y-st.y)/Math.max(1,drag.d)),40,width-30);else{st.x=clamp(Math.round(drag.x+p.x-drag.start.x),0,width);st.y=clamp(Math.round(drag.y+p.y-drag.start.y),0,height)}}render()};
-function finishDrag(){if(!drag)return;drag=null;canvas.classList.remove('drag');photoUI();layersUI();changed()}
-canvas.onpointerup=finishDrag;canvas.onpointercancel=finishDrag;canvas.addEventListener('wheel',e=>{if(!e.altKey)return;e.preventDefault();let p=point(e),hit=hitSticker(p);if(hit){selected=hit.st.id;hit.st.rotation=clamp(hit.st.rotation+(e.deltaY>0?5:-5),-180,180);layersUI();changed()}},{passive:false});
+function photoAt(p){return photoRects.findIndex((r,i)=>S.photos[i]?.src&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)}
+function photoCornerAt(p){
+ if(selectedPhoto===null||!S.photos[selectedPhoto]?.src||!photoRects[selectedPhoto])return null;
+ let radius=clamp(15/previewVisualScale(),24,100);
+ for(const corner of photoCorners(photoRects[selectedPhoto]))if(Math.abs(p.x-corner.x)<=radius&&Math.abs(p.y-corner.y)<=radius)return {...corner,i:selectedPhoto};
+ return null
+}
+function syncPhotoSliders(i){
+ if(activePhoto!==i)return;
+ for(const k of ['x','y','scale']){let t=photoSliders[k];if(!t)continue;t.input.value=S.photos[i][k];let out=t.input.parentElement?.querySelector('output');if(out)out.textContent=S.photos[i][k]+t.unit}
+}
+function choosePhoto(i){activePhoto=i;selectedPhoto=i;selected=null;setTab('photos');photoUI();layersUI()}
+function changePhotoZoom(i,newScale,oldScale,oldX,oldY,anchorStart,anchorEnd=anchorStart){
+ let ph=S.photos[i],r=photoRects[i];if(!r)return;
+ let z=clamp(Math.round(newScale),50,250),factor=z/Math.max(1,oldScale),cx=r.x+r.w/2,cy=r.y+r.h/2;
+ ph.scale=z;ph.x=clamp(Math.round(anchorEnd.x-cx-(anchorStart.x-cx-oldX)*factor),-500,500);
+ ph.y=clamp(Math.round(anchorEnd.y-cy-(anchorStart.y-cy-oldY)*factor),-500,500);
+}
+function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function beginPinch(i){
+ let points=[...touchPoints.entries()].slice(0,2);if(points.length!==2)return;
+ let a=points[0][1],b=points[1][1],ph=S.photos[i];
+ drag={type:'photoPinch',i,ids:[points[0][0],points[1][0]],mid:midpoint(a,b),distance:Math.max(1,distance(a,b)),scale:ph.scale,x:ph.x,y:ph.y};
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0&&e.pointerType!=='touch')return;
+ let p=point(e);
+ if(e.pointerType==='touch'){
+  touchPoints.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
+  if(drag&&['photo','photoScale','photoPinch'].includes(drag.type)&&touchPoints.size===2){beginPinch(drag.i);e.preventDefault();return}
+  if(touchPoints.size>1)return
+ }
+ if(drag)return;
+ let corner=photoCornerAt(p),hit=corner?null:hitSticker(p);
+ if(corner){
+  let i=corner.i,ph=S.photos[i],r=photoRects[i],center={x:r.x+r.w/2,y:r.y+r.h/2};
+  choosePhoto(i);drag={type:'photoScale',i,pointerId:e.pointerId,center,d:Math.max(1,distance(p,center)),scale:ph.scale,x:ph.x,y:ph.y};
+ }else if(hit){
+  let st=hit.st;selected=st.id;selectedPhoto=null;setTab('stickers');layersUI();
+  drag={type:hit.corner?'scale':'sticker',pointerId:e.pointerId,id:st.id,start:p,x:st.x,y:st.y,size:st.size,d:Math.hypot(p.x-st.x,p.y-st.y)};
+ }else{
+  let i=photoAt(p);
+  if(i>=0){choosePhoto(i);let ph=S.photos[i];drag={type:'photo',i,pointerId:e.pointerId,start:p,x:ph.x,y:ph.y}}
+  else{selected=null;selectedPhoto=null;layersUI();render();return}
+ }
+ canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag');e.preventDefault();render()
+};
+canvas.onpointermove=e=>{
+ let p=point(e);if(e.pointerType==='touch'&&touchPoints.has(e.pointerId))touchPoints.set(e.pointerId,p);
+ if(!drag){let corner=photoCornerAt(p),st=hitSticker(p);canvas.style.cursor=corner?corner.cursor:st?(st.corner?'nwse-resize':'grab'):photoAt(p)>=0?'grab':'default';return}
+ if(drag.type==='photoPinch'){
+  let a=touchPoints.get(drag.ids[0]),b=touchPoints.get(drag.ids[1]);if(!a||!b)return;
+  changePhotoZoom(drag.i,drag.scale*distance(a,b)/drag.distance,drag.scale,drag.x,drag.y,drag.mid,midpoint(a,b));syncPhotoSliders(drag.i)
+ }else{
+  if(e.pointerId!==drag.pointerId)return;
+  if(drag.type==='photo'){let ph=S.photos[drag.i];ph.x=clamp(Math.round(drag.x+p.x-drag.start.x),-500,500);ph.y=clamp(Math.round(drag.y+p.y-drag.start.y),-500,500);syncPhotoSliders(drag.i)}
+  else if(drag.type==='photoScale'){
+   let ph=S.photos[drag.i];ph.scale=clamp(Math.round(drag.scale*distance(p,drag.center)/drag.d),50,250);ph.x=drag.x;ph.y=drag.y;syncPhotoSliders(drag.i)
+  }else{
+   let st=S.stickers.find(s=>s.id===drag.id);if(!st)return;
+   if(drag.type==='scale')st.size=clamp(Math.round(drag.size*Math.hypot(p.x-st.x,p.y-st.y)/Math.max(1,drag.d)),40,width-30);
+   else{st.x=clamp(Math.round(drag.x+p.x-drag.start.x),0,width);st.y=clamp(Math.round(drag.y+p.y-drag.start.y),0,height)}
+  }
+ }
+ render()
+};
+function finishDrag(e){
+ touchPoints.delete(e.pointerId);
+ if(!drag)return;
+ if(drag.type==='photoPinch'&&touchPoints.size===1){
+  let [id,p]=[...touchPoints.entries()][0],i=drag.i,ph=S.photos[i];
+  drag={type:'photo',i,pointerId:id,start:p,x:ph.x,y:ph.y};return
+ }
+ if(drag.type!=='photoPinch'&&e.pointerId!==drag.pointerId)return;
+ drag=null;canvas.classList.remove('drag');photoUI();layersUI();changed()
+}
+canvas.onpointerup=finishDrag;canvas.onpointercancel=finishDrag;canvas.onlostpointercapture=e=>{if(touchPoints.has(e.pointerId)||drag?.pointerId===e.pointerId)finishDrag(e)};
+canvas.addEventListener('wheel',e=>{
+ let p=point(e),hit=hitSticker(p);
+ if(e.altKey&&hit){e.preventDefault();selected=hit.st.id;selectedPhoto=null;hit.st.rotation=clamp(hit.st.rotation+(e.deltaY>0?5:-5),-180,180);layersUI();changed();return}
+ let i=photoAt(p);if(i<0||i!==selectedPhoto||hit)return;
+ e.preventDefault();let ph=S.photos[i],factor=Math.exp(-clamp(e.deltaY,-100,100)*.003);
+ changePhotoZoom(i,ph.scale*factor,ph.scale,ph.x,ph.y,p);syncPhotoSliders(i);changed()
+},{passive:false});
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if((e.key==='Delete'||e.key==='Backspace')&&selected){e.preventDefault();$('#deleteSticker').click()}});
 async function exportPNG(){let btn=$('#saveBtn');btn.disabled=true;try{await loadPosterFonts();let pending=[...S.photos.map(p=>p.src),...S.stickers.map(stickerSrc)].filter(Boolean);await Promise.all(pending.map(src=>new Promise(res=>{if(imageFor(src))return res();let im=imageCache.get(src);if(im.complete)return res();im.addEventListener('load',res,{once:true});im.addEventListener('error',res,{once:true})})));let scale=+$('#exportScale').value;let L=getLayout(ctx,true),w=L.W,h=L.H;if(w*h*scale*scale>70e6){scale=Math.max(1,Math.floor(Math.sqrt(70e6/(w*h))));toast('긴 포스터에 맞춰 저장 배율을 조정했어요.')}let out=document.createElement('canvas');out.width=w*scale;out.height=h*scale;draw(out.getContext('2d'),scale,false);let b=await new Promise(res=>out.toBlob(res,'image/png'));if(!b)throw Error('이미지를 생성하지 못했어요');let a=document.createElement('a');let url=URL.createObjectURL(b);a.href=url;a.download=(S.title.trim()||'PairSignal').replace(/[\\/:*?"<>|]/g,'_')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('PNG 저장 완료 · '+out.width+' × '+out.height)}catch(e){toast(e.message||'저장 실패')}finally{btn.disabled=false}}
 $('#saveBtn').onclick=exportPNG;$('#exportBtn').onclick=exportPNG;
-$('#resetBtn').onclick=()=>{if(confirm('현재 포스터와 사진, 스티커를 모두 초기화할까요?')){S=fresh();selected=null;manualZoom=null;activePhoto=0;hydrate();persist();toast('초기화 완료')}};
+$('#resetBtn').onclick=()=>{if(confirm('현재 포스터와 사진, 스티커를 모두 초기화할까요?')){S=fresh();selected=null;selectedPhoto=null;touchPoints.clear();drag=null;manualZoom=null;activePhoto=0;hydrate();persist();toast('초기화 완료')}};
 (async()=>{await initDB();hydrate()})();
 </script></body></html>
