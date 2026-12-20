@@ -17,8 +17,8 @@
 @media(max-width:800px){header{padding:0 13px;height:58px}.brand b{font-size:18px}.brand small{display:none}.mark{width:29px;height:29px}.top-actions .status{display:none}.top-actions button{font-size:11px;padding:8px}.app{height:auto;min-height:0;display:flex;flex-direction:column}.stage{height:62vh;min-height:380px;padding:13px 10px 8px}.editor{border-left:0;border-top:1px solid var(--line);min-height:520px}.panel{max-height:none;overflow:visible;min-height:405px}.panel-foot{padding:10px 17px}.tabs{position:sticky;top:0;background:var(--panel);z-index:3}.tip{font-size:10px}.stage-head{margin-bottom:10px}}
 </style>
 </head><body>
-<header><div class="brand"><div class="mark">↗</div><div><b>PAIR SIGNAL</b><small>VISUAL POSTER STUDIO / VER 1.4.1</small></div></div><div class="top-actions"><span class="status" id="saveStatus">LOCAL STORAGE</span><button id="resetBtn" class="danger">초기화</button><button id="saveBtn" class="primary">PNG 저장 ↓</button></div></header>
-<main class="app"><section class="stage" id="stage"><div class="stage-head"><span id="dims">1080 × 1440 PX</span><div class="zoom"><button id="zoomOut">−</button><button id="zoomFit">FIT</button><button id="zoomIn">+</button><span id="zoomText">100%</span></div></div><div class="canvas-wrap" id="canvasWrap"><canvas id="poster" width="1080" height="1440" aria-label="페어 포스터 미리보기"></canvas></div><div class="tip">사진 클릭 후 드래그로 이동 · 모서리 핸들 / 휠 / 두 손가락으로 크기 조절 · 스티커도 드래그 가능</div></section>
+<header><div class="brand"><div class="mark">↗</div><div><b>PAIR SIGNAL</b><small>VISUAL POSTER STUDIO / VER 1.5</small></div></div><div class="top-actions"><span class="status" id="saveStatus">LOCAL STORAGE</span><button id="resetBtn" class="danger">초기화</button><button id="saveBtn" class="primary">PNG 저장 ↓</button></div></header>
+<main class="app"><section class="stage" id="stage"><div class="stage-head"><span id="dims">1080 × 1440 PX</span><div class="zoom"><button id="zoomOut">−</button><button id="zoomFit">FIT</button><button id="zoomIn">+</button><span id="zoomText">100%</span></div></div><div class="canvas-wrap" id="canvasWrap"><canvas id="poster" width="1080" height="1440" aria-label="페어 포스터 미리보기"></canvas></div><div class="tip">사진·스티커 드래그로 이동 · 모서리로 확대/축소 · 스티커 원형 핸들로 회전</div></section>
 <aside class="editor"><nav class="tabs"><button data-tab="data" class="active">정보</button><button data-tab="photos">이미지</button><button data-tab="time">연표</button><button data-tab="stickers">스티커</button><button data-tab="style">디자인</button></nav><div class="panel">
 <section class="pane active" id="pane-data"><div class="section"><h3 class="section-title">PAIR INFORMATION</h3><label class="field"><span>페어명</span><input data-bind="title" placeholder="PAIR NAME"></label><div class="cols"><label class="field"><span>캐릭터 A</span><input data-bind="nameA" placeholder="CHARACTER A"></label><label class="field"><span>캐릭터 B</span><input data-bind="nameB" placeholder="CHARACTER B"></label></div><label class="field"><span>페어 요약</span><textarea data-bind="summary" rows="4" placeholder="두 사람의 관계를 짧게 소개해 주세요."></textarea></label></div><div class="section"><h3 class="section-title">RECORD LABEL</h3><div class="cols"><label class="field"><span>카탈로그 번호</span><input data-bind="catalog" placeholder="PS–0025"></label><label class="field"><span>발행일 / 연도</span><input data-bind="release" placeholder="DEC 25 / 2036"></label></div><label class="field"><span>레이블 / 서브타이틀</span><input data-bind="label" placeholder="PRIVATE PAIR ARCHIVE"></label><label class="field"><span>저작권 표기</span><input data-bind="copyright" placeholder="© 2026 / PERSONAL ARCHIVE"></label><label class="field"><span>바코드 하단 문구</span><input data-bind="barcode" placeholder="0 0025 0002 5"></label><div class="subtle">바코드는 포스터 장식용 그래픽이에요. 실제 상품 코드가 아닙니다.</div></div></section>
 <section class="pane" id="pane-photos"><div class="section"><h3 class="section-title">CHARACTER IMAGE</h3><div class="image-switch"><button class="active" data-photo="0">CHARACTER A</button><button data-photo="1">CHARACTER B</button></div><label class="file-box" id="photoDrop">이미지 불러오기<small>PNG · JPEG · WEBP / 드롭 가능</small><input id="photoInput" type="file" accept="image/*"></label><div class="row" style="margin-top:8px"><button id="photoReset">보정 초기화</button><button id="photoRemove" class="danger">사진 삭제</button></div></div><div class="section"><h3 class="section-title">POSITION / COLOR</h3><div id="photoControls"></div><label class="check"><input id="photoFlip" type="checkbox"> 좌우 반전</label><label class="check"><input id="photoMono" type="checkbox"> 흑백</label><label class="check"><input id="photoHalf" type="checkbox"> 하프톤 망점</label><label class="check"><input id="photoScan" type="checkbox"> 스캔라인</label><label class="check"><input id="photoRGB" type="checkbox"> RGB 색수차</label></div></section>
@@ -39,7 +39,7 @@ const newPhoto=()=>({src:'',x:0,y:0,scale:100,brightness:100,contrast:100,satura
 const fresh=()=>({title:'',nameA:'',nameB:'',summary:'',catalog:'PS–0025',release:'',label:'PRIVATE PAIR ARCHIVE',copyright:'',barcode:'0 0025 0002 5',photos:[newPhoto(),newPhoto()],events:[{year:'',title:'',detail:''},{year:'',title:'',detail:''}],stickers:[],style:{bg:'#e4e5df',ink:'#171a1c',accent:'#b9ed34',orientation:'portrait',ratio:'3:4',font:'Space Grotesk',bodyFont:'Space Grotesk',titleSize:104,textSize:24,photoHeight:410,texture:'grid',showBarcode:true,showDisc:true,showMeta:true,showChronicle:true}});
 let S=fresh(), activePhoto=0, selectedPhoto=null, selected=null, manualZoom=null, drag=null, saveTimer, toastTimer, db, width=1080, height=1440;
 const canvas=$('#poster'), ctx=canvas.getContext('2d'), stage=$('#stage'), imageCache=new Map();
-const photoRects=[]; const stickerBounds=new Map(), touchPoints=new Map(), photoSliders={};
+const photoRects=[]; const stickerBounds=new Map(), touchPoints=new Map(), photoSliders={}, stickerSliders={};
 function toast(s){let e=$('#toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2400)}
 function imageFor(src){if(!src)return null;let im=imageCache.get(src);if(im)return im.complete&&im.naturalWidth?im:null;im=new Image();if(/^https?:/i.test(src))im.crossOrigin='anonymous';imageCache.set(src,im);im.onload=()=>render();im.onerror=()=>render();im.src=src;return null}
 function waitImage(src,timeout=10000){return new Promise((resolve,reject)=>{let ready=imageFor(src);if(ready)return resolve(ready);let im=imageCache.get(src);
@@ -94,7 +94,7 @@ $('#photoReset').onclick=()=>{S.photos[activePhoto]={...newPhoto(),src:S.photos[
 function timelineUI(){let box=$('#timelineEditor');box.replaceChildren();S.events.forEach((ev,i)=>{let c=document.createElement('div');c.className='timeline-card';let h=document.createElement('div');h.className='event-head';let num=document.createElement('span');num.textContent='EVENT '+String(i+1).padStart(2,'0');let tools=document.createElement('div');tools.className='tools';for(let [t,fn] of [['↑',()=>moveEvent(i,-1)],['↓',()=>moveEvent(i,1)],['×',()=>{S.events.splice(i,1);timelineUI();changed()}]]){let b=document.createElement('button');b.textContent=t;b.onclick=fn;tools.append(b)}h.append(num,tools);c.append(h);for(let [k,l,ph,tag] of [['year','연도 / 날짜','2036.12.25','input'],['title','요약','첫 만남','input'],['detail','상세 설명','사건과 관계의 변화','textarea']]){let f=document.createElement('label');f.className='field';let span=document.createElement('span');span.textContent=l;let el=document.createElement(tag);el.value=ev[k]||'';el.placeholder=ph;if(tag==='textarea')el.rows=2;el.oninput=()=>{ev[k]=el.value;changed()};f.append(span,el);c.append(f)}box.append(c)});if(!S.events.length){let e=document.createElement('div');e.className='empty';e.textContent='연표 항목이 없습니다.';box.append(e)}}
 function moveEvent(i,dir){let j=i+dir;if(j<0||j>=S.events.length)return;[S.events[i],S.events[j]]=[S.events[j],S.events[i]];timelineUI();changed()}
 $('#addEvent').onclick=()=>{if(S.events.length>=25)return toast('연표는 최대 25개까지 추가할 수 있어요.');S.events.push({year:'',title:'',detail:''});timelineUI();changed()};
-function addSticker(file,src='',title='',packFile=null){let meta=PACK_BY_FILE.get(packFile),st={id:Date.now().toString(36)+Math.random().toString(36).slice(2),file,src,packFile,title:title||file,x:Math.round(width*.5),y:Math.min(height*.43,650),size:260,rotation:-8,opacity:100,text:'',textColor:meta?.color||'#101419',textFont:'DM Mono',textScale:100};S.stickers.push(st);selected=st.id;selectedPhoto=null;layersUI();changed()}
+function addSticker(file,src='',title='',packFile=null){let meta=PACK_BY_FILE.get(packFile),st={id:Date.now().toString(36)+Math.random().toString(36).slice(2),file,src,packFile,title:title||file,x:Math.round(width*.5),y:Math.min(height*.43,650),size:260,rotation:-8,opacity:100,brightness:100,contrast:100,saturation:100,hue:0,grayscale:false,tint:'#ffffff',tintStrength:0,text:'',textColor:meta?.color||'#101419',textFont:'DM Mono',textScale:100};S.stickers.push(st);selected=st.id;selectedPhoto=null;layersUI();changed()}
 function renderPackGrid(){
  let cat=$('#packCategory').value,box=$('#packGrid');box.replaceChildren();
  for(let a of STICKER_PACK.filter(v=>cat==='all'||v.category===cat)){
@@ -119,7 +119,20 @@ $('#stickerDrop').ondragover=e=>{e.preventDefault();e.currentTarget.style.border
 $('#stickerDrop').ondragleave=e=>e.currentTarget.style.borderColor='';
 $('#stickerDrop').ondrop=e=>{e.preventDefault();e.currentTarget.style.borderColor='';attachStickers([...e.dataTransfer.files])};
 function selectedSticker(){return S.stickers.find(s=>s.id===selected)}
-function layersUI(){let box=$('#layers');box.replaceChildren();for(let st of [...S.stickers].reverse()){let b=document.createElement('button');b.className='layer'+(st.id===selected?' active':'');let im=document.createElement('img');im.src=stickerSrc(st);let n=document.createElement('span');n.textContent=st.title;b.append(im,n);b.onclick=()=>{selected=st.id;selectedPhoto=null;layersUI();render()};box.append(b)}if(!S.stickers.length){let e=document.createElement('div');e.className='empty';e.textContent='스티커 이미지를 불러와 추가하세요.';box.append(e)}let t=$('#transform');t.replaceChildren();let st=selectedSticker();for(let id of ['raiseSticker','lowerSticker','copySticker','deleteSticker'])$('#'+id).disabled=!st;if(!st)return;let rows=[['x','X 위치',0,width,1,''],['y','Y 위치',0,height,1,''],['size','크기',40,width-30,1,'px'],['rotation','회전',-180,180,1,'°'],['opacity','불투명도',10,100,1,'%']];for(let [k,n,min,max,step,u]of rows)slider(t,n,Math.round(st[k]),min,max,step,v=>{st[k]=v;changed()},u);if(stickerTemplate(st)?.textBox)labelTextUI(t,st)}
+function layersUI(){let box=$('#layers');box.replaceChildren();for(let st of [...S.stickers].reverse()){let b=document.createElement('button');b.className='layer'+(st.id===selected?' active':'');let im=document.createElement('img');im.src=stickerSrc(st);let n=document.createElement('span');n.textContent=st.title;b.append(im,n);b.onclick=()=>{selected=st.id;selectedPhoto=null;layersUI();render()};box.append(b)}if(!S.stickers.length){let e=document.createElement('div');e.className='empty';e.textContent='스티커 이미지를 불러와 추가하세요.';box.append(e)}let t=$('#transform');t.replaceChildren();let st=selectedSticker();for(let id of ['raiseSticker','lowerSticker','copySticker','deleteSticker'])$('#'+id).disabled=!st;if(!st)return;let rows=[['x','X 위치',0,width,1,''],['y','Y 위치',0,height,1,''],['size','크기',40,width-30,1,'px'],['rotation','회전',-180,180,1,'°'],['opacity','불투명도',10,100,1,'%']];for(let [k,n,min,max,step,u]of rows){stickerSliders[k]={input:slider(t,n,Math.round(st[k]),min,max,step,v=>{st[k]=v;changed()},u),unit:u}};stickerColorUI(t,st);if(stickerTemplate(st)?.textBox)labelTextUI(t,st)}
+const STICKER_COLOR_DEFAULTS={brightness:100,contrast:100,saturation:100,hue:0,grayscale:false,tint:'#ffffff',tintStrength:0};
+function stickerColorUI(parent,st){
+ let box=document.createElement('div');box.className='custom-label-edit';let title=document.createElement('h4');title.textContent='STICKER COLOR / FILTER';box.append(title);
+ for(let [key,label,min,max,unit] of [['hue','색조',-180,180,'°'],['saturation','채도',0,250,'%'],['brightness','밝기',0,200,'%'],['contrast','대비',0,200,'%']])slider(box,label,st[key]??STICKER_COLOR_DEFAULTS[key],min,max,1,v=>{st[key]=v;changed()},unit);
+ let check=document.createElement('label');check.className='check';let toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=!!st.grayscale;toggle.onchange=()=>{st.grayscale=toggle.checked;changed()};check.append(toggle,document.createTextNode(' 흑백'));box.append(check);
+ let field=document.createElement('label');field.className='field';let cap=document.createElement('span');cap.textContent='착색 (틴트) 색상';let col=document.createElement('input');col.type='color';col.value=st.tint||'#ffffff';
+ let strength=slider(box,'틴트 강도',st.tintStrength??0,0,100,1,v=>{st.tintStrength=v;changed()},'%');
+ col.oninput=()=>{st.tint=col.value;if(!st.tintStrength){st.tintStrength=75;strength.value=75;let o=strength.parentElement.querySelector('output');if(o)o.textContent='75%'}changed()};field.append(cap,col);box.insertBefore(field,strength.parentElement);
+ let reset=document.createElement('button');reset.type='button';reset.style.width='100%';reset.style.marginTop='8px';reset.textContent='스티커 색상 초기화';reset.onclick=()=>{Object.assign(st,STICKER_COLOR_DEFAULTS);layersUI();changed()};box.append(reset);parent.append(box)
+}
+function syncStickerSliders(st){
+ if(st.id!==selected)return;for(let k of ['x','y','size','rotation','opacity']){let t=stickerSliders[k];if(!t)continue;t.input.value=Math.round(st[k]);let out=t.input.parentElement?.querySelector('output');if(out)out.textContent=Math.round(st[k])+t.unit}
+}
 const LABEL_FONTS=['DM Mono','Space Grotesk','Barlow Condensed','Orbitron','Noto Sans KR','Gowun Batang'];
 function labelTextUI(parent,st){
  let box=document.createElement('div');box.className='custom-label-edit';let h=document.createElement('h4');h.textContent='LABEL TEXT / CUSTOM';box.append(h);
@@ -137,7 +150,7 @@ async function loadStickerFonts(){
  await Promise.race([Promise.allSettled(entries.map(s=>document.fonts.load('700 25px "'+(s.textFont||'DM Mono')+'"',s.text))),new Promise(res=>setTimeout(res,2500))]);
 }
 function layerStep(d){let i=S.stickers.findIndex(s=>s.id===selected),j=i+d;if(i<0||j<0||j>=S.stickers.length)return;[S.stickers[i],S.stickers[j]]=[S.stickers[j],S.stickers[i]];layersUI();changed()}
-$('#raiseSticker').onclick=()=>layerStep(1);$('#lowerSticker').onclick=()=>layerStep(-1);$('#deleteSticker').onclick=()=>{S.stickers=S.stickers.filter(s=>s.id!==selected);selected=null;layersUI();changed()};$('#copySticker').onclick=()=>{let a=selectedSticker();if(!a)return;let b={...a,id:Date.now().toString(36)+Math.random().toString(36).slice(2),x:clamp(a.x+30,0,width),y:clamp(a.y+30,0,height)};S.stickers.push(b);selected=b.id;layersUI();changed()};
+$('#raiseSticker').onclick=()=>layerStep(1);$('#lowerSticker').onclick=()=>layerStep(-1);$('#deleteSticker').onclick=()=>{stickerColorCache.delete(selected);S.stickers=S.stickers.filter(s=>s.id!==selected);selected=null;layersUI();changed()};$('#copySticker').onclick=()=>{let a=selectedSticker();if(!a)return;let b={...a,id:Date.now().toString(36)+Math.random().toString(36).slice(2),x:clamp(a.x+30,0,width),y:clamp(a.y+30,0,height)};S.stickers.push(b);selected=b.id;layersUI();changed()};
 const presets=[['ACID ARCHIVE','#e4e5df','#171a1c','#b9ed34'],['DIGITAL BLACK','#15181d','#eeeeeb','#54e6fa'],['CHROME / RED','#d3d5db','#151820','#ff4a43'],['VIOLET DISC','#251b39','#f0ebff','#ad97ff'],['BLUE SCREEN','#dce8ff','#112f7c','#fff63e'],['MONOCHROME','#efefec','#181818','#b6b7b6']];
 for(let [n,b,i,a] of presets){let el=document.createElement('button');el.className='preset';let sw=document.createElement('span');sw.className='swatch';sw.style.background='linear-gradient(135deg,'+b+' 0 33%,'+i+' 33% 66%,'+a+' 66%)';el.append(sw,document.createTextNode(n));el.dataset.colors=[b,i,a].join('|');el.onclick=()=>{Object.assign(S.style,{bg:b,ink:i,accent:a});syncColorControls();changed()};$('#presets').append(el)}
 function styleUI(){let box=$('#styleControls');box.replaceChildren();for(let [k,n,min,max]of [['titleSize','제목 크기',55,150],['textSize','설명 크기',18,36],['photoHeight','사진 높이',240,620]])slider(box,n,+S.style[k],min,max,1,v=>{S.style[k]=v;changed()},'px')}
@@ -217,6 +230,25 @@ function texture(c,W,H,st){if(st.texture==='none')return;
  c.save();c.globalAlpha=.075;c.fillStyle=c.createPattern(tile,'repeat');c.fillRect(0,0,W,H);c.restore()
 }
 function barcode(c,x,y,w,h,code){let seed=2166136261;for(let ch of code)seed=(Math.imul(seed^ch.charCodeAt(0),16777619))>>>0;let pos=x;while(pos<x+w){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let bw=[2,4,6,8][seed%4];rect(c,pos,y,Math.min(bw,x+w-pos),h,S.style.ink);pos+=bw+2+(seed>>>3)%4}}
+const stickerColorCache=new Map();
+function coloredSticker(im,st,preview){
+ let bright=st.brightness??100,contrast=st.contrast??100,sat=st.saturation??100,hue=st.hue??0,gray=!!st.grayscale,tint=st.tint||'#ffffff',amount=clamp(st.tintStrength??0,0,100)/100;
+ if(bright===100&&contrast===100&&sat===100&&hue===0&&!gray&&amount===0)return im;
+ let iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.min(1,(preview?1600:4000)/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*scale)),h=Math.max(1,Math.round(ih*scale));
+ let src=stickerSrc(st),signature=[w,h,bright,contrast,sat,hue,gray,tint,amount].join('|'),existing=stickerColorCache.get(st.id);
+ if(preview&&existing?.signature===signature&&existing.src===src)return existing.raster;
+ let out=raster(w,h),q=out.getContext('2d',{willReadFrequently:amount>0});
+ q.filter='brightness('+bright+'%) contrast('+contrast+'%) saturate('+sat+'%) hue-rotate('+hue+'deg) grayscale('+(gray?100:0)+'%)';q.drawImage(im,0,0,w,h);q.filter='none';
+ if(amount>0&&/^#[0-9a-f]{6}$/i.test(tint)){
+  let tr=parseInt(tint.slice(1,3),16),tg=parseInt(tint.slice(3,5),16),tb=parseInt(tint.slice(5,7),16);
+  try{let pixels=q.getImageData(0,0,w,h),d=pixels.data;
+   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let l=(d[i]*.2126+d[i+1]*.7152+d[i+2]*.0722)/255;d[i]=d[i]*(1-amount)+tr*l*amount;d[i+1]=d[i+1]*(1-amount)+tg*l*amount;d[i+2]=d[i+2]*(1-amount)+tb*l*amount}
+   q.putImageData(pixels,0,0)
+  }catch(err){console.warn('Sticker tint unavailable',err)}
+ }
+ if(preview){if(stickerColorCache.size>=56&&!stickerColorCache.has(st.id))stickerColorCache.delete(stickerColorCache.keys().next().value);stickerColorCache.set(st.id,{src,signature,raster:out})}
+ return out
+}
 function drawStickerText(c,st,w,h){
  const template=stickerTemplate(st),area=template?.textBox;if(!area||!String(st.text||'').trim())return;
  let text=String(st.text).trim(),[x,y,bw,bh]=area,tx=-w/2+(x+bw/2)*w,ty=-h/2+(y+bh/2)*h,maxW=bw*w*.96,maxH=bh*h;
@@ -234,7 +266,13 @@ let names=[S.nameA||(preview?'CHARACTER A':''),S.nameB||(preview?'CHARACTER B':'
 line(c,m,namesY+44,leftEnd,namesY+44,st.ink,2);
 if(st.showChronicle){rect(c,chronX,chronY,34,27,st.accent);txt(c,'↘',chronX+6,chronY+1,22,st.ink,'Space Grotesk',700);txt(c,'RELATIONSHIP CHRONICLE',chronX+46,chronY+2,22,st.ink,'DM Mono',400);txt(c,String(rows.length).padStart(2,'0')+' / EVENTS',chronEnd,chronY+4,17,st.ink,'DM Mono',400,'right');let y=chronY+49;if(rows.length)line(c,sx,y+4,sx,y+rows.reduce((a,b)=>a+b.rh,0)-8,st.ink,2);for(let r of rows){circle(c,sx,y+14,8,st.ink,2,true);circle(c,sx,y+14,4,st.accent,1,true);if(preview||r.actualYear)r.yl.forEach((z,i)=>txt(c,z,sx-22,y+i*27,22,st.ink,'DM Mono',400,'right'));let yy=y;for(let t of r.tl){if(preview||r.actualTitle)txt(c,t,sx+28,yy,ss+3,st.ink,st.bodyFont,700);yy+=(ss+3)*1.2}for(let d of r.dl){if(preview||r.actualDetail)txt(c,d,sx+28,yy+5,ss,st.ink,st.bodyFont,400);yy+=ss*1.3}line(c,sx+28,y+r.rh-8,chronEnd,y+r.rh-8,st.ink,0.65);y+=r.rh}}
 let fy=H-116;line(c,m,fy-17,W-m,fy-17,st.ink,2);if(st.showDisc){let x=m+37,y=fy+40;circle(c,x,y,36,st.ink,3);circle(c,x,y,28,st.ink,1);circle(c,x,y,13,st.ink,2);circle(c,x,y,4,st.ink,1,true);c.beginPath();c.arc(x,y,32,Math.PI*.9,Math.PI*1.65);c.strokeStyle=st.accent;c.lineWidth=8;c.stroke()}if(st.showMeta){let x=m+(st.showDisc?95:0);txt(c,S.label||'PRIVATE PAIR ARCHIVE',x,fy,20,st.ink,'Space Grotesk',700);txt(c,(S.release?S.release+' / ':'')+(S.catalog||'PS–0025'),x,fy+29,16,st.ink,'DM Mono');fitText(c,S.copyright||'© PERSONAL ARCHIVE',x,fy+53,st.showBarcode?480:780,16,st.ink,'DM Mono',400)}if(st.showBarcode){barcode(c,W-m-292,fy+1,292,47,S.barcode||'0 0025 0002 5');txt(c,S.barcode||'0 0025 0002 5',W-m-146,fy+53,16,st.ink,'DM Mono',400,'center')};rect(c,m,H-24,W-2*m,6,st.ink);rect(c,W-m-132,H-24,132,6,st.accent);
-for(let stic of S.stickers){let im=imageFor(stickerSrc(stic));if(!im)continue;let wi=stic.size,he=wi*im.naturalHeight/im.naturalWidth;let angle=stic.rotation*Math.PI/180;c.save();c.translate(stic.x,stic.y);c.rotate(angle);c.globalAlpha=stic.opacity/100;c.drawImage(im,-wi/2,-he/2,wi,he);drawStickerText(c,stic,wi,he);c.globalAlpha=1;if(preview){stickerBounds.set(stic.id,{w:wi,h:he});if(stic.id===selected){c.strokeStyle='#00eaff';c.lineWidth=2;c.setLineDash([7,5]);c.strokeRect(-wi/2-5,-he/2-5,wi+10,he+10);c.setLineDash([]);for(let [xx,yy]of [[-wi/2,-he/2],[wi/2,-he/2],[-wi/2,he/2],[wi/2,he/2]]){rect(c,xx-5,yy-5,10,10,'#00eaff')}}}c.restore()}
+for(let stic of S.stickers){let im=imageFor(stickerSrc(stic));if(!im)continue;
+ let wi=stic.size,he=wi*im.naturalHeight/im.naturalWidth,angle=stic.rotation*Math.PI/180;
+ c.save();c.translate(stic.x,stic.y);c.rotate(angle);c.globalAlpha=stic.opacity/100;
+ c.drawImage(coloredSticker(im,stic,preview),-wi/2,-he/2,wi,he);drawStickerText(c,stic,wi,he);c.restore();
+ if(preview)stickerBounds.set(stic.id,{w:wi,h:he})
+}
+if(preview&&selected){let stic=S.stickers.find(s=>s.id===selected),b=stickerBounds.get(selected);if(stic&&b)drawStickerSelection(c,stic,b)}
 if(preview&&selectedPhoto!==null&&S.photos[selectedPhoto]?.src&&photoRects[selectedPhoto]){
   drawPhotoSelection(c,photoRects[selectedPhoto]);
 }
@@ -243,7 +281,7 @@ let renderScheduled=false;
 function render(){if(renderScheduled)return;renderScheduled=true;requestAnimationFrame(()=>{renderScheduled=false;let L=getLayout(ctx,true);let resized=width!==L.W||height!==L.H;if(canvas.width!==L.W)canvas.width=L.W;if(canvas.height!==L.H)canvas.height=L.H;draw(ctx,1,true);resizePreview();if(resized&&selected)layersUI();$('#dims').textContent=width+' × '+height+' PX'})}
 function fitScale(){let availableW=stage.clientWidth-48, availableH=stage.clientHeight-105;return Math.max(.1,Math.min(availableW/width,availableH/height,1))}
 function resizePreview(){let z=manualZoom??fitScale();canvas.style.width=(width*z)+'px';canvas.style.height=(height*z)+'px';$('#zoomText').textContent=Math.round(z*100)+'%';$('#canvasWrap').style.width=(width*z)+'px';$('#canvasWrap').style.height=(height*z)+'px'}
-new ResizeObserver(resizePreview).observe(stage);$('#zoomOut').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())-.1,.1,2);resizePreview();if(selectedPhoto!==null)render()};$('#zoomIn').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())+.1,.1,2);resizePreview();if(selectedPhoto!==null)render()};$('#zoomFit').onclick=()=>{manualZoom=null;resizePreview();if(selectedPhoto!==null)render()};
+new ResizeObserver(resizePreview).observe(stage);$('#zoomOut').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())-.1,.1,2);resizePreview();if(selectedPhoto!==null||selected)render()};$('#zoomIn').onclick=()=>{manualZoom=clamp((manualZoom??fitScale())+.1,.1,2);resizePreview();if(selectedPhoto!==null||selected)render()};$('#zoomFit').onclick=()=>{manualZoom=null;resizePreview();if(selectedPhoto!==null||selected)render()};
 function previewVisualScale(){return Math.max(.08,manualZoom??fitScale())}
 function photoCorners(r){return [{x:r.x,y:r.y,cursor:'nwse-resize'},{x:r.x+r.w,y:r.y,cursor:'nesw-resize'},{x:r.x,y:r.y+r.h,cursor:'nesw-resize'},{x:r.x+r.w,y:r.y+r.h,cursor:'nwse-resize'}]}
 function drawPhotoSelection(c,r){
@@ -252,8 +290,33 @@ function drawPhotoSelection(c,r){
  for(const p of photoCorners(r)){c.fillStyle='#0b2631';c.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);c.strokeStyle='#00eaff';c.lineWidth=edge;c.strokeRect(p.x-sz/2,p.y-sz/2,sz,sz)}
  c.restore()
 }
+function stickerLocalToWorld(st,x,y){let a=st.rotation*Math.PI/180;return {x:st.x+x*Math.cos(a)-y*Math.sin(a),y:st.y+x*Math.sin(a)+y*Math.cos(a)}}
+function stickerControls(st,b){
+ let zoom=previewVisualScale(),sz=clamp(11/zoom,17,82),edge=clamp(2/zoom,2,13),gap=clamp(29/zoom,34,182);
+ let options=[{x:0,y:-b.h/2-gap,ax:0,ay:-b.h/2},{x:0,y:b.h/2+gap,ax:0,ay:b.h/2},{x:-b.w/2-gap,y:0,ax:-b.w/2,ay:0},{x:b.w/2+gap,y:0,ax:b.w/2,ay:0}];
+ let rot=options.find(v=>{let p=stickerLocalToWorld(st,v.x,v.y);return p.x>sz&&p.x<width-sz&&p.y>sz&&p.y<height-sz})||options[0];
+ let corners=[{x:-b.w/2,y:-b.h/2},{x:b.w/2,y:-b.h/2},{x:-b.w/2,y:b.h/2},{x:b.w/2,y:b.h/2}];
+ return {rot,corners,sz,edge}
+}
+function drawStickerSelection(c,st,b){
+ let {rot,corners,sz,edge}=stickerControls(st,b);c.save();c.translate(st.x,st.y);c.rotate(st.rotation*Math.PI/180);
+ c.strokeStyle='#00eaff';c.lineWidth=edge;c.setLineDash([edge*3,edge*2]);c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);c.setLineDash([]);
+ line(c,rot.ax,rot.ay,rot.x,rot.y,'#00eaff',edge);
+ for(let p of corners){rect(c,p.x-sz/2,p.y-sz/2,sz,sz,'#0b2631');c.strokeRect(p.x-sz/2,p.y-sz/2,sz,sz)}
+ let rad=sz*.85;circle(c,rot.x,rot.y,rad,'#00eaff',edge,true);c.strokeStyle='#09232b';c.lineWidth=Math.max(2,edge*.9);c.beginPath();c.arc(rot.x,rot.y,rad*.48,-Math.PI*.65,Math.PI*1.05);c.stroke();
+ let a=-Math.PI*.65,ex=rot.x+Math.cos(a)*rad*.48,ey=rot.y+Math.sin(a)*rad*.48;c.beginPath();c.moveTo(ex,ey);c.lineTo(ex+rad*.32,ey);c.lineTo(ex+rad*.02,ey+rad*.30);c.stroke();c.restore()
+}
+function selectedStickerControl(p){
+ let st=S.stickers.find(s=>s.id===selected),b=stickerBounds.get(selected);if(!st||!b)return null;
+ let {rot,corners,sz}=stickerControls(st,b),rr=clamp(17/previewVisualScale(),22,106);
+ let candidates=[{...rot,rotate:true},...corners.map(c=>({...c,corner:true}))];
+ let hits=candidates.map(c=>({...c,d:Math.hypot(p.x-stickerLocalToWorld(st,c.x,c.y).x,p.y-stickerLocalToWorld(st,c.x,c.y).y)})).filter(c=>c.d<=Math.max(rr,sz*.9)).sort((a,b)=>a.d-b.d);
+ return hits.length?{st,rotate:!!hits[0].rotate,corner:!!hits[0].corner}:null
+}
+function angleAt(p,st){return Math.atan2(p.y-st.y,p.x-st.x)*180/Math.PI}
+function normalizeAngle(v){return ((v+180)%360+360)%360-180}
 function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*width/r.width,y:(e.clientY-r.top)*height/r.height}}
-function hitSticker(p){for(let st of [...S.stickers].reverse()){let b=stickerBounds.get(st.id);if(!b)continue;let a=-st.rotation*Math.PI/180,dx=p.x-st.x,dy=p.y-st.y,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(x)<=b.w/2+8&&Math.abs(y)<=b.h/2+8){let corner=Math.abs(Math.abs(x)-b.w/2)<18&&Math.abs(Math.abs(y)-b.h/2)<18&&st.id===selected;return {st,corner}}}return null}
+function hitSticker(p){let control=selectedStickerControl(p);if(control)return control;for(let st of [...S.stickers].reverse()){let b=stickerBounds.get(st.id);if(!b)continue;let a=-st.rotation*Math.PI/180,dx=p.x-st.x,dy=p.y-st.y,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(x)<=b.w/2+8&&Math.abs(y)<=b.h/2+8){return {st,corner:false,rotate:false}}}return null}
 function photoAt(p){return photoRects.findIndex((r,i)=>S.photos[i]?.src&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)}
 function photoCornerAt(p){
  if(selectedPhoto===null||!S.photos[selectedPhoto]?.src||!photoRects[selectedPhoto])return null;
@@ -294,7 +357,7 @@ canvas.onpointerdown=e=>{
   choosePhoto(i);drag={type:'photoScale',i,pointerId:e.pointerId,center,d:Math.max(1,distance(p,center)),scale:ph.scale,x:ph.x,y:ph.y};
  }else if(hit){
   let st=hit.st;selected=st.id;selectedPhoto=null;setTab('stickers');layersUI();
-  drag={type:hit.corner?'scale':'sticker',pointerId:e.pointerId,id:st.id,start:p,x:st.x,y:st.y,size:st.size,d:Math.hypot(p.x-st.x,p.y-st.y)};
+  drag={type:hit.rotate?'rotateSticker':hit.corner?'scale':'sticker',pointerId:e.pointerId,id:st.id,start:p,x:st.x,y:st.y,size:st.size,d:Math.hypot(p.x-st.x,p.y-st.y),rotation:st.rotation,startAngle:angleAt(p,st)};
  }else{
   let i=photoAt(p);
   if(i>=0){choosePhoto(i);let ph=S.photos[i];drag={type:'photo',i,pointerId:e.pointerId,start:p,x:ph.x,y:ph.y}}
@@ -304,7 +367,7 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{
  let p=point(e);if(e.pointerType==='touch'&&touchPoints.has(e.pointerId))touchPoints.set(e.pointerId,p);
- if(!drag){let corner=photoCornerAt(p),st=hitSticker(p);canvas.style.cursor=corner?corner.cursor:st?(st.corner?'nwse-resize':'grab'):photoAt(p)>=0?'grab':'default';return}
+ if(!drag){let corner=photoCornerAt(p),st=hitSticker(p);canvas.style.cursor=corner?corner.cursor:st?(st.rotate?'crosshair':st.corner?'nwse-resize':'grab'):photoAt(p)>=0?'grab':'default';return}
  if(drag.type==='photoPinch'){
   let a=touchPoints.get(drag.ids[0]),b=touchPoints.get(drag.ids[1]);if(!a||!b)return;
   changePhotoZoom(drag.i,drag.scale*distance(a,b)/drag.distance,drag.scale,drag.x,drag.y,drag.mid,midpoint(a,b));syncPhotoSliders(drag.i)
@@ -315,8 +378,10 @@ canvas.onpointermove=e=>{
    let ph=S.photos[drag.i];ph.scale=clamp(Math.round(drag.scale*distance(p,drag.center)/drag.d),50,250);ph.x=drag.x;ph.y=drag.y;syncPhotoSliders(drag.i)
   }else{
    let st=S.stickers.find(s=>s.id===drag.id);if(!st)return;
-   if(drag.type==='scale')st.size=clamp(Math.round(drag.size*Math.hypot(p.x-st.x,p.y-st.y)/Math.max(1,drag.d)),40,width-30);
+   if(drag.type==='rotateSticker'){let angle=normalizeAngle(drag.rotation+angleAt(p,st)-drag.startAngle);st.rotation=Math.round(e.shiftKey?normalizeAngle(Math.round(angle/15)*15):angle)}
+   else if(drag.type==='scale')st.size=clamp(Math.round(drag.size*Math.hypot(p.x-st.x,p.y-st.y)/Math.max(1,drag.d)),40,width-30);
    else{st.x=clamp(Math.round(drag.x+p.x-drag.start.x),0,width);st.y=clamp(Math.round(drag.y+p.y-drag.start.y),0,height)}
+   syncStickerSliders(st)
   }
  }
  render()
